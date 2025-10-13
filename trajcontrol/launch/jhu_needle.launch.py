@@ -50,6 +50,16 @@ def generate_launch_description():
     
     num_signals_to_collect = 50
 
+    ####Change
+    arg_manual_pose = DeclareLaunchArgument(
+        'manual_pose',
+        default_value='false',
+        description='Whether to manually specify the pose via CLI argument.'
+    )
+
+    ld.add_action(arg_manual_pose)
+    ####End Change
+    
     # Needle shape publisher
     ld_needlepub = IncludeLaunchDescription( # needle shape publisher
         PythonLaunchDescriptionSource(
@@ -58,6 +68,9 @@ def generate_launch_description():
             'needleParamFile'                   : LaunchConfiguration(arg_params.name),
             'numSignals'                        : TextSubstitution(text=str(num_signals_to_collect)),
             'optimNeedleUpdateOrientationAirGap': TextSubstitution(text="False"),
+            ####Change
+            'manual pose'                       : LaunchConfiguration('manual_pose'),
+            ####End Change
         }.items()
     )
 
