@@ -47,6 +47,14 @@ def generate_launch_description():
         default_value = '10.0.0.55',
         description = "Interrogator IP" 
     )
+
+    ####Change
+    arg_manual_mode = DeclareLaunchArgument(
+        'manual_mode',
+        default_value = 'false',
+        description = 'Enable manual trigger mode for ShapeSensingNeedleNode'
+    )
+    ####End Change
     
     num_signals_to_collect = 50
 
@@ -58,6 +66,9 @@ def generate_launch_description():
             'needleParamFile'                   : LaunchConfiguration(arg_params.name),
             'numSignals'                        : TextSubstitution(text=str(num_signals_to_collect)),
             'optimNeedleUpdateOrientationAirGap': TextSubstitution(text="False"),
+            ####Change
+            'needle.manual_mode'                : LaunchConfiguration('manual_mode'),
+            ####End Change
         }.items()
     )
 
