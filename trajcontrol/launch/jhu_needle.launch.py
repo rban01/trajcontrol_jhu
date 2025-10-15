@@ -67,7 +67,7 @@ def generate_launch_description():
             'numSignals'                        : TextSubstitution(text=str(num_signals_to_collect)),
             'optimNeedleUpdateOrientationAirGap': TextSubstitution(text="False"),
             ####Change
-            'needle.manual_mode'                : LaunchConfiguration('manual_mode'),
+            'manual_mode'                : LaunchConfiguration('manual_mode'),
             ####End Change
         }.items()
     )
