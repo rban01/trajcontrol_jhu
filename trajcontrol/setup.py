@@ -26,20 +26,20 @@ setup(
     entry_points={
         'console_scripts': [
             'planning = trajcontrol.planning:main',
-            'targeting = trajcontrol.targeting:main',
             'estimator = trajcontrol.estimator:main',
             'controller_manual_smart = trajcontrol.controller_manual_smart:main',
             'controller_cube = trajcontrol.controller_cube:main',
             'controller_sequence = trajcontrol.controller_sequence:main',
-            'controller_step_openloop = trajcontrol.controller_step_openloop:main',
             'controller_openloop = trajcontrol.controller_openloop:main',
             'controller_rand = trajcontrol.controller_rand:main',
             'controller_mpc = trajcontrol.controller_mpc:main',
             'save_file = trajcontrol.save_file:main',
-            'smart_needle_interface = trajcontrol.smart_needle_interface:main',
+            'dummy_smart_needle_interface = trajcontrol.dummy_smart_needle_interface:main',
+            #'smart_needle_interface = trajcontrol.smart_needle_interface:main',
             'mri_tracking_interface = trajcontrol.mri_tracking_interface:main'
             'benchmark2 = trajcontrol.benchmark2:main',
             'virtual_smart_needle = trajcontrol.virtual_smart_needle:main',
         ],
     },
 )
+
