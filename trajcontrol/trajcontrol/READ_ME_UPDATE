@@ -1,0 +1,88 @@
+LEGO_HEIGHT is for zFrameToRobot
+
+####Node Initialization
+
+self.declare_parameter('needle_length', 200) #Needle length
+
+self.declare_parameter('num_blocks', 0) #Number of LEGO blocks
+
+####Stored Variables
+
+self.initial_point is robot position at beginning of experiment
+
+self.air_gap_needle is guide-skin_entry distance at experiment beginning
+
+self.stage is robot pose in robot frame
+
+self.needle_pose is robot position in needle frame
+
+self.tip is tip pose in robot frame
+
+self.tip_needle is tip pose in needle frame
+
+self.shapeheader is shape message header to push to 3D Slicer
+
+self.shapedata shape message data to push to 3D Slicer
+
+####Subscription topics
+
+self.subscription_sensor is a subscription to /needle/state/current_shape
+
+self.subscription_robot is a subscription to /stage/state/guide_pose
+
+####Published topics
+
+self.publisher_air_gap_needle publishes /needle/state/skin_entry
+
+self.publisher_shapeheader publishes IGTL_STRING_OUT
+
+self.publisher_shape publishes 'IGTL_POINT_OUT'
+
+####Service client
+
+self.initial_point_client is a client for /planning/get_point
+
+self.skin_entry_client is a client for /planning/skin_entry
+
+####Variables initialization
+
+self.zFrameToRobot is a transform based on a csv from smart_template and num_blocks, LEGO_HEIGHT
+
+needle_base is the self.initial_point at initialization  relative to self.needle_length
+
+self.needleToRobot concatenates needle_base and the components of the quaternion q_tf (components defined purely computationally)
+
+skin_entry_needle is an inverse_transform on the seven dimensional needleToRobot operating on self.skin_entry, quat(1,0,0,0)
+
+initial_point_needle is an inverse_transform on the seven dimensional needleToRobot operating on self.initial_point, quat(1,0,0,0)
+
+self.air_gap_needle = skin_entry_needle - initial_point_needle is indeed the /needle/state/skin_entry (needle frame)
+
+####Service client functions
+
+get_initial_point() retrieves the initial point in the robot frame
+
+get_skin_entry() retrieves skin entry point in robot frame
+
+####Service server functions
+
+get_tip_callback() retrieves self.tip_needle (pose and rotation)
+
+####Listening callbacks
+
+robot_callback() sets self.needle_pose with inverse transform via needleToRobot from self.stage and self.needle_length
+
+shape_callback() tips is extracted in needle frame, transformed to robot coordinates (reference to timr_skin_entry_needle_callback). Self.service_server_tip is
+created, referencing /needle/get_tip. self.shapedata is initialized, and for each pose, extract and transform needle -> robot -> zFrame
+
+####Publishing callbacks
+
+timer_shape_callback() uses self.publisher_shapeheader.publish() and self.publisher_shape.publish() to push the header and shape to IGTL bridge.
+
+timer_air_gap_needle_callback() uses self.publisher_air_gap_needle.publish() to publish the components of self.air_gap_needle
+
+timer_needle_pose_callback() uses self.publisher_needle_pose.publish() to publish the elements of self.needle_pose
+
+smart_needle_interface node spins in main() until tip is set (smart_needle_interface.tip.size != 0)
+
+
