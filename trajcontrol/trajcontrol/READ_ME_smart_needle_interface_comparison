@@ -85,4 +85,19 @@ timer_needle_pose_callback() uses self.publisher_needle_pose.publish() to publis
 
 smart_needle_interface node spins in main() until tip is set (smart_needle_interface.tip.size != 0)
 
+################shape_sensing in needle_shape_sensing package
+
+Initializes ShapeSensingFBGNeedle
+
+self.update_orientation_needle_airgap is set to True
+
+For the single-bend, single-layer case, pmat, Rmat = ss_fbgneedle.get_needle_shape(kc_i, w_init_i, R_init=R_init), requires sensor calibration, insertion depth > 0,
+and implemented shape type.
+
+pmat_air, Rmat_air = intrinsics.AirDeflection.shape(s_air, self.insertion_point, cubic_fit=kwargs.get("air_cubic_fit", False),)
+
+If pmat_air, Rmat_air, and so on are defined, proper updates occur, otherwise translation by insertion_point.
+
+
+
 
